@@ -4,6 +4,7 @@ import {FloatLabel} from 'primeng/floatlabel';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {InputText} from 'primeng/inputtext';
 import {Password} from 'primeng/password';
+import {InputOtp} from 'primeng/inputotp';
 import {Router, RouterLink} from '@angular/router';
 import {AuthService} from '../../core/auth/auth.service';
 import {UserService} from '../../shared/services/user.service';
@@ -24,6 +25,7 @@ import {MAX_TEXT} from '../../shared/validation/validation-patterns';
     Button,
     ReactiveFormsModule,
     Password,
+    InputOtp,
     RouterLink,
     FieldErrorComponent
   ],

@@ -5,3 +5,96 @@ a {
 h1 {
   color: var(--p-blue-500);
 }
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20rem;
+  max-width: 90vw;
+  margin-top: 1.5rem;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--p-blue-500);
+}
+
+.auth-text {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--p-surface-600);
+}
+
+.auth-hint {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--p-surface-500);
+}
+
+.auth-qr {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 10px;
+  line-height: 0;
+}
+
+.auth-secret {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+  text-align: center;
+  user-select: all;
+  background: var(--p-surface-100);
+  border-radius: 6px;
+}
+
+.auth-code-input {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-family: monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.3em;
+}
+
+.auth-codes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.75rem;
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  list-style: none;
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-align: center;
+  background: var(--p-surface-100);
+  border: 1px dashed var(--p-surface-300);
+  border-radius: 8px;
+}
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.auth-link {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--p-blue-500);
+}
