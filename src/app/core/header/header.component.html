@@ -127,7 +127,7 @@
                  class="text-lg"></i>
             </div>
 
-            <div class="flex flex-col">
+            <div class="flex flex-col flex-1 min-w-0">
               <span class="text-sm text-gray-800" [class.font-semibold]="notify.pending">{{ notify.title }}</span>
               <p class="text-xs text-gray-500 leading-tight mt-1">
                 {{ notify.description }}
@@ -139,6 +139,16 @@
                 }
               </span>
             </div>
+
+            <button
+              type="button"
+              class="ml-2 mt-1 p-1 text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
+              title="Eliminar notificación"
+              aria-label="Eliminar notificación"
+              (click)="deleteNotification($event, notify)"
+            >
+              <i class="pi pi-trash text-sm"></i>
+            </button>
           </div>
         }
       } @else {

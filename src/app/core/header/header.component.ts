@@ -107,6 +107,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  deleteNotification(event: Event, notify: Notification) {
+    event.stopPropagation();
+    this.notificationService.deleteNotification(notify);
+  }
+
   markAllAsRead() {
     this.notificationService.markAllAsRead();
   }

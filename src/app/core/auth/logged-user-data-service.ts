@@ -1,7 +1,8 @@
 import {inject, Injectable} from '@angular/core';
 import {Role} from '../../shared/models/role.model';
 import {User} from '../../shared/models/user.model';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpContext} from '@angular/common/http';
+import {SILENT_ERRORS} from './token.interceptor';
 import {SafeUrl} from '@angular/platform-browser';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
@@ -43,7 +44,9 @@ export class LoggedUserDataService {
 
     const thumbnailUrl = `${environment.apiUrl}${avatarUrl.replace('/files/', '/files/thumbnail/')}`;
 
-    this.http.get(thumbnailUrl, {responseType: 'blob'}).subscribe({
+    // A missing avatar is not worth an error toast: the header falls back to the default picture.
+    const context = new HttpContext().set(SILENT_ERRORS, true);
+    this.http.get(thumbnailUrl, {responseType: 'blob', context}).subscribe({
       next: (blob: Blob) => {
         if (this.objectUrl) {
           URL.revokeObjectURL(this.objectUrl);
