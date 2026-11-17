@@ -111,7 +111,9 @@ export const ONBOARDING_MODULES: OnboardingModuleDef[] = [
       },
       pageStep('/app/perfil', 'Tu perfil',
         'Accedes pulsando tu nombre al final del menú. Aquí completas tus datos, ' +
-        'cambias tu foto y cambias tu contraseña.'),
+        'cambias tu foto y cambias tu contraseña. Si tu rol exige la verificación en dos pasos, ' +
+        'al iniciar sesión te pedirá el código de tu app autenticadora; guarda bien tus códigos de recuperación. ' +
+        'Si tu contraseña es temporal, la primera vez tendrás que cambiarla.'),
       closingStep('¡Listo! Ya conoces lo básico',
         'Si en algún momento tienes dudas, consulta el manual de usuario, donde cada funcionalidad ' +
         'está explicada con más detalle. ' +
@@ -215,7 +217,10 @@ export const ONBOARDING_MODULES: OnboardingModuleDef[] = [
       OPEN_ENTITIES: {label: 'Abre la gestión de entidades', route: '/app/admin/entidades', visitRoute: '/app/admin/entidades'}
     },
     steps: () => [
-      pageStep('/app/admin/usuarios', 'Usuarios', 'Da de alta, edita, activa y desactiva usuarios.'),
+      pageStep('/app/admin/usuarios', 'Usuarios',
+        'Da de alta, edita, activa y desactiva usuarios, y consulta su último acceso. ' +
+        'Desde la fila de cada persona puedes restablecer su contraseña (le llegará una temporal que deberá cambiar) ' +
+        'o su verificación en dos pasos si ha perdido el dispositivo.'),
       pageStep('/app/admin/entidades', 'Entidades', 'Gestiona los grupos scouts y entidades de la plataforma.'),
       closingStep('Módulo completado',
         'Para ganar la insignia, abre por tu cuenta la gestión de usuarios y la de entidades.')
