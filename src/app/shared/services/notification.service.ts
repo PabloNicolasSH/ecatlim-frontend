@@ -60,6 +60,13 @@ export class NotificationService {
     });
   }
 
+  deleteNotification(notification: Notification) {
+    this.http.delete<void>(`${this.apiUrl}/${notification.id}`).subscribe(() => {
+      this.notifications.update(list => list.filter(n => n.id !== notification.id));
+      this.refreshPendingCount();
+    });
+  }
+
   markAllAsRead() {
     this.http.post<void>(`${this.apiUrl}/read-all`, null).subscribe(() => {
       this.notifications.update(list => list.map(n => ({
