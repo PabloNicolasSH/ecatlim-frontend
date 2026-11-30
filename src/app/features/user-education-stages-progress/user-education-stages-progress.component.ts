@@ -18,7 +18,7 @@ export class UserEducationStagesProgressComponent implements OnInit {
   protected readonly enrollmentsService = inject(EnrollmentService);
 
   activeTabIndex = signal<number>(0);
-  expandedBlockId = signal<number | null>(null)| null>(null);
+  expandedBlockId = signal<number | null>(null);
   enrollments = signal<Enrollment[]>([]);
 
   activeEnrollment = computed(() => this.enrollments()[this.activeTabIndex()]);

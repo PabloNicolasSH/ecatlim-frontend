@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../../testing/test-providers';
 
 import {UserModalMeEditComponent} from './user-modal-me-edit.component';
 
@@ -8,7 +9,8 @@ describe('UserModalMeEditComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserModalMeEditComponent]
+      imports: [UserModalMeEditComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

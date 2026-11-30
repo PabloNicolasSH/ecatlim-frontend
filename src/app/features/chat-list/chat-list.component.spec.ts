@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../testing/test-providers';
 
 import {ChatListComponent} from './chat-list.component';
 
@@ -8,7 +9,8 @@ describe('ChatListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ChatListComponent]
+      imports: [ChatListComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../testing/test-providers';
 
 import {UserEventCalendarComponent} from './user-event-calendar.component';
 
@@ -8,7 +9,8 @@ describe('EventCalendarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserEventCalendarComponent]
+      imports: [UserEventCalendarComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

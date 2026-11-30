@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../../testing/test-providers';
 
 import {EventWidgetComponent} from './event-widget.component';
 
@@ -8,7 +9,8 @@ describe('EventDashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EventWidgetComponent]
+      imports: [EventWidgetComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 
