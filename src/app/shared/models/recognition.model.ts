@@ -48,7 +48,7 @@ export const RECOGNITION_TYPE_OPTIONS: { value: RecognitionType; label: string; 
   {
     value: 'REGULATED_TRAINING',
     label: 'Formación Reglada',
-    description: 'Estudios oficiales: ciclos formativos, grados, másteres...',
+    description: 'Estudios oficiales: ciclos formativos, grados, másteres…',
     icon: 'pi-building-columns'
   },
   {

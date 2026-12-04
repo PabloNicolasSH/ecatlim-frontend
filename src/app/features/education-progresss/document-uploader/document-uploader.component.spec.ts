@@ -28,7 +28,7 @@ describe('DocumentUploaderComponent', () => {
   });
 
   it('shows both documents as pending when nothing is uploaded', () => {
-    const badges = fixture.nativeElement.querySelectorAll('span.uppercase');
+    const badges = fixture.nativeElement.querySelectorAll('span.rounded');
     expect(Array.from(badges).map((b: any) => b.textContent.trim())).toEqual(['Pendiente', 'Pendiente']);
   });
 });

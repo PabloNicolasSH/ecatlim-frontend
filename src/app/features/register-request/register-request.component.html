@@ -1,7 +1,7 @@
 <div class="flex flex-row w-full h-full">
   <div class="flex flex-1 flex-col items-center justify-center">
     <div class="text-center">
-      <img src="assets/logo.jpeg" alt="Logo" class="mx-auto">
+      <img src="assets/logo.jpeg" width="125" height="144" alt="Logo" class="mx-auto">
       <h1 class="font-bold">Aula Virtual</h1>
       <h1 class="font-semibold">ECATLIM</h1>
     </div>
@@ -68,7 +68,7 @@
           </p-floatlabel>
           <app-field-error [control]="registerForm.get('email')" />
         </div>
-        <p-select
+        <p-select ariaLabel="Entidad de procedencia"
           class="mt-4 w-full"
           [options]="scoutGroups"
           optionLabel="name"
@@ -85,7 +85,7 @@
         </p-select>
         <div class="mt-2">
           <p-checkbox
-            id="privacy"
+            inputId="privacy"
             formControlName="checkbox"
             binary
           ></p-checkbox>
@@ -103,7 +103,6 @@
           class="mt-3"
           severity="primary"
           label="Solicitar una cuenta"
-          icon="pi pi-send "
           [loading]="loading"
           type="submit"
         ></p-button>

@@ -4,7 +4,6 @@
       <h1 class="text-center font-bold">{{ stage.name }} ({{ stage.code }})</h1>
       @if (canEditStage) {
         <p-button
-          icon="pi pi-pencil"
           label="Editar Etapa"
           routerLink="/app/oferta-educativa/crear-etapa-educativa"
           [queryParams]="{etapa: stage.id}"
@@ -38,7 +37,7 @@
           </thead>
           <tbody>
           <tr>
-            <td><i class="pi pi-globe"></i> Online</td>
+            <td><i class="pi pi-globe" aria-hidden="true"></i> Online</td>
             <td>{{ stage.onlineHours }}</td>
             <td>{{ stage.allocatedOnlineHours }}</td>
             <td>
@@ -50,7 +49,7 @@
             </td>
           </tr>
           <tr>
-            <td><i class="pi pi-users"></i> Presenciales</td>
+            <td><i class="pi pi-users" aria-hidden="true"></i> Presenciales</td>
             <td>{{ stage.contactHours }}</td>
             <td>{{ stage.allocatedContactHours }}</td>
             <td>
@@ -62,7 +61,7 @@
             </td>
           </tr>
           <tr>
-            <td><i class="pi pi-cog"></i> Prácticas</td>
+            <td><i class="pi pi-cog" aria-hidden="true"></i> Prácticas</td>
             <td>{{ stage.practicalHours}}</td>
             <td>{{ stage.allocatedPracticalHours}}</td>
             <td>
@@ -120,5 +119,5 @@
       <p>No hay módulos para esta etapa</p>
     }</div>
 } @else {
-  <p>Cargando información de la etapa...</p>
+  <p>Cargando información de la etapa…</p>
 }

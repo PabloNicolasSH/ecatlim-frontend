@@ -16,7 +16,7 @@
 
   <div class="flex flex-col gap-4">
     @for (item of onboardingService.modules(); track item.def.id) {
-      <section class="rounded-xl border border-(--p-surface-200) p-4"
+      <section class="rounded-xl border border-line p-4"
                [class.bg-amber-50]="item.progress.badgeAwarded">
         <div class="flex items-start gap-3">
           <div class="shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-xl"
@@ -24,7 +24,7 @@
                  ? 'bg-amber-400 text-white shadow-md'
                  : 'bg-(--p-surface-100) text-(--p-surface-400)'"
                [attr.title]="item.progress.badgeAwarded ? 'Insignia conseguida' : 'Insignia por conseguir'">
-            <i [class]="item.progress.badgeAwarded ? 'pi pi-star-fill' : item.def.icon"></i>
+            <i [class]="item.progress.badgeAwarded ? 'pi pi-star-fill' : item.def.icon" aria-hidden="true"></i>
           </div>
 
           <div class="flex-1 min-w-0">
@@ -38,19 +38,19 @@
 
             <ul class="list-none p-0 m-0 mt-3 flex flex-col gap-1.5 text-sm">
               <li class="flex items-center gap-2">
-                <i [class]="item.progress.tourCompleted ? 'pi pi-check-circle text-green-600' : 'pi pi-circle text-(--p-surface-400)'"></i>
+                <i [class]="item.progress.tourCompleted ? 'pi pi-check-circle text-green-600' : 'pi pi-circle text-(--p-surface-400)'" aria-hidden="true"></i>
                 <span>Completa el recorrido guiado</span>
               </li>
               @for (task of item.progress.tasks; track task.key) {
                 <li class="flex items-center gap-2">
-                  <i [class]="task.done ? 'pi pi-check-circle text-green-600' : 'pi pi-circle text-(--p-surface-400)'"></i>
+                  <i [class]="task.done ? 'pi pi-check-circle text-green-600' : 'pi pi-circle text-(--p-surface-400)'" aria-hidden="true"></i>
                   <span [class.line-through]="task.done" [class.text-(--p-surface-400)]="task.done">
                     {{ taskLabel(item.def, task.key) }}
                   </span>
                   @if (!task.done) {
                     <button type="button" class="ml-auto text-xs font-semibold text-(--p-primary-color) cursor-pointer bg-transparent border-0"
                             (click)="goToTask(item.def, task.key)">
-                      Ir <i class="pi pi-arrow-right text-[10px]"></i>
+                      Ir
                     </button>
                   }
                 </li>
@@ -60,7 +60,6 @@
             <div class="mt-3">
               <p-button
                 [label]="item.progress.tourCompleted ? 'Repetir recorrido' : 'Iniciar recorrido'"
-                [icon]="item.progress.tourCompleted ? 'pi pi-replay' : 'pi pi-play'"
                 [severity]="item.progress.tourCompleted ? 'secondary' : 'primary'"
                 size="small"
                 (onClick)="onboardingService.startModule(item.def.id)"

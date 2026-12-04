@@ -1,6 +1,6 @@
 <div class="flex flex-col items-center h-full justify-center">
   <div class="text-center justify-center">
-    <img src="assets/logo.jpeg" alt="Logo" class="mx-auto">
+    <img src="assets/logo.jpeg" width="125" height="144" alt="Logo" class="mx-auto">
     <h1 class="font-bold">Aula Virtual</h1>
     <h1 class="font-semibold">ECATLIM</h1>
   </div>
@@ -33,7 +33,7 @@
   } @else if (step === 'setup') {
     <form (ngSubmit)="confirmSetup()" class="auth-card">
       <h2 class="auth-title">Activa la verificación en dos pasos</h2>
-      <p class="auth-text">Tu rol la exige. Escanea el código con una app autenticadora (Google Authenticator, Microsoft Authenticator, Authy...) e introduce el código que te muestre.</p>
+      <p class="auth-text">Tu rol la exige. Escanea el código con una app autenticadora (Google Authenticator, Microsoft Authenticator, Authy…) e introduce el código que te muestre.</p>
       <div class="auth-qr">
         <img [src]="setupQr" alt="Código QR para la app autenticadora" width="200" height="200">
       </div>
@@ -84,7 +84,7 @@
         <div class="mt-5 w-full">
           <p-floatlabel variant="on" class="w-full">
             <p-password
-              id="password"
+              inputId="password"
               formControlName="password"
               [toggleMask]="true"
               [feedback]="false"
@@ -104,7 +104,6 @@
           class="mt-4"
           severity="primary"
           label="Iniciar Sesión"
-          icon="pi pi-user"
           [loading]="loading"
           type="submit"
         ></p-button>
@@ -136,7 +135,6 @@
         class="mt-4"
         severity="primary"
         label="Enviar correo"
-        icon="pi pi-send"
         [loading]="loading"
         type="submit"
       ></p-button>

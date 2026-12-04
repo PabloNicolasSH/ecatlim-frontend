@@ -6,12 +6,12 @@
   td {
     padding: 0.75rem 1rem;
     text-align: center;
-    border: 1px solid #ccc;
+    border: 1px solid #ebe5dc;
   }
 
   thead th:not(:first-child) {
-    background-color: var(--p-amber-300);
-    color: #232323;
+    background-color: #f7f1ea;
+    color: #3d2e24;
   }
 
   thead tr:first-child th:first-child {
@@ -39,8 +39,8 @@
   }
 
   tbody td:first-child {
-    background-color: var(--p-amber-300);
-    color: #232323;
+    background-color: #f7f1ea;
+    color: #3d2e24;
   }
 
   th {

@@ -1,17 +1,17 @@
 <div class="p-4 md:p-6">
   <div class="flex items-center justify-between mb-4">
     <div class="flex items-center gap-2">
-      <i class="pi pi-megaphone text-ecatlim"></i>
+      <i class="pi pi-megaphone text-ecatlim" aria-hidden="true"></i>
       <h3 class="text-lg font-bold text-(--p-surface-700) m-0">Novedades y noticias</h3>
     </div>
     @if (canManage) {
-      <p-button label="Nueva noticia" icon="pi pi-plus" size="small" (onClick)="openCreate()"></p-button>
+      <p-button label="Nueva noticia" size="small" (onClick)="openCreate()"></p-button>
     }
   </div>
 
   <div class="flex flex-col gap-4">
     @for (item of news(); track item.id) {
-      <article class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border border-(--p-surface-200) bg-(--p-surface-50)/50">
+      <article class="flex flex-col sm:flex-row gap-4 py-4 border-b border-line last:border-b-0">
         @if (item.hasImage) {
           @if (thumbnails()[item.id]; as src) {
             <img [src]="src" [alt]="item.title" class="w-full sm:w-44 h-40 sm:h-32 object-cover rounded-lg shrink-0">
@@ -41,11 +41,10 @@
 
           @if (expandedId() === item.id && item.attachments.length > 0) {
             <div class="flex flex-col gap-1 mt-2">
-              <span class="text-xs font-bold text-(--p-surface-500) uppercase tracking-wider">Adjuntos</span>
+              <span class="text-xs font-bold text-(--p-surface-500)">Adjuntos</span>
               @for (attachment of item.attachments; track attachment.id) {
                 <button type="button" (click)="download(item, attachment)"
                         class="flex items-center gap-2 text-left text-sm text-ecatlim hover:underline cursor-pointer bg-transparent border-0 p-0">
-                  <i class="pi pi-paperclip text-xs"></i>
                   <span class="truncate">{{ attachment.name }}</span>
                   <span class="text-xs text-(--p-surface-400) shrink-0">({{ formatSize(attachment.sizeBytes) }})</span>
                 </button>
@@ -64,7 +63,7 @@
     } @empty {
       @if (!loading()) {
         <div class="flex flex-col items-center justify-center text-center py-8">
-          <i class="pi pi-megaphone text-(--p-surface-200) text-5xl mb-3"></i>
+          <i class="pi pi-megaphone text-(--p-surface-200) text-5xl mb-3" aria-hidden="true"></i>
           <p class="text-(--p-surface-400) text-sm m-0">Todavía no hay novedades</p>
         </div>
       }
@@ -73,7 +72,7 @@
 
   @if (hasMore()) {
     <div class="flex justify-center mt-4">
-      <p-button label="Ver más noticias" icon="pi pi-angle-down" severity="secondary" [text]="true" [loading]="loading()" (onClick)="loadMore()"></p-button>
+      <p-button label="Ver más noticias" severity="secondary" [text]="true" [loading]="loading()" (onClick)="loadMore()"></p-button>
     </div>
   }
 </div>
@@ -108,9 +107,9 @@
       }
       <div class="flex gap-2">
         <input #coverInput type="file" accept="image/*" class="hidden" (change)="onCoverSelected($event)">
-        <p-button type="button" label="Elegir imagen" icon="pi pi-image" severity="secondary" size="small" (onClick)="coverInput.click()"></p-button>
+        <p-button type="button" label="Elegir imagen" severity="secondary" size="small" (onClick)="coverInput.click()"></p-button>
         @if (coverPreview() || (editing()?.hasImage && !removeCover())) {
-          <p-button type="button" label="Quitar portada" icon="pi pi-times" severity="danger" [text]="true" size="small" (onClick)="clearCover()"></p-button>
+          <p-button type="button" label="Quitar portada" severity="danger" [text]="true" size="small" (onClick)="clearCover()"></p-button>
         }
       </div>
     </div>
@@ -119,25 +118,25 @@
       <span class="text-sm font-semibold">Adjuntos (máx. {{ maxAttachments }}, 8 MB cada uno)</span>
       @for (attachment of keptAttachments(); track attachment.id) {
         <div class="flex items-center justify-between gap-2 text-sm bg-(--p-surface-50) rounded-lg px-3 py-2">
-          <span class="truncate"><i class="pi pi-paperclip text-xs mr-2"></i>{{ attachment.name }}</span>
+          <span class="truncate"><i class="pi pi-paperclip text-xs mr-2" aria-hidden="true"></i>{{ attachment.name }}</span>
           <p-button type="button" icon="pi pi-times" [text]="true" [rounded]="true" size="small" severity="danger" ariaLabel="Quitar adjunto" (onClick)="removeKeptAttachment(attachment)"></p-button>
         </div>
       }
       @for (file of newFiles(); track $index) {
         <div class="flex items-center justify-between gap-2 text-sm bg-(--p-surface-50) rounded-lg px-3 py-2">
-          <span class="truncate"><i class="pi pi-file-plus text-xs mr-2"></i>{{ file.name }} <span class="text-xs text-(--p-surface-400)">({{ formatSize(file.size) }})</span></span>
+          <span class="truncate"><i class="pi pi-file-plus text-xs mr-2" aria-hidden="true"></i>{{ file.name }} <span class="text-xs text-(--p-surface-400)">({{ formatSize(file.size) }})</span></span>
           <p-button type="button" icon="pi pi-times" [text]="true" [rounded]="true" size="small" severity="danger" ariaLabel="Quitar adjunto" (onClick)="removeNewFile($index)"></p-button>
         </div>
       }
       <div>
         <input #filesInput type="file" multiple class="hidden" (change)="onFilesSelected($event)">
-        <p-button type="button" label="Añadir adjuntos" icon="pi pi-paperclip" severity="secondary" size="small" (onClick)="filesInput.click()"></p-button>
+        <p-button type="button" label="Añadir adjuntos" severity="secondary" size="small" (onClick)="filesInput.click()"></p-button>
       </div>
     </div>
 
     <div class="flex justify-end gap-2 pt-2">
       <p-button type="button" label="Cancelar" severity="secondary" [text]="true" (onClick)="displayForm = false"></p-button>
-      <p-button type="submit" [label]="editing() ? 'Guardar cambios' : 'Publicar'" icon="pi pi-save" [loading]="saving()"></p-button>
+      <p-button type="submit" [label]="editing() ? 'Guardar cambios' : 'Publicar'" [loading]="saving()"></p-button>
     </div>
   </form>
 </p-dialog>

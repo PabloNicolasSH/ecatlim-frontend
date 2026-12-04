@@ -1,8 +1,9 @@
 .students-card{
   align-items: center;
   padding: 1em;
-  background-color: var(--p-amber-200);
-  border-radius: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #ebe5dc;
+  border-radius: 12px;
   span{
     font-size: x-large;
     color: var(--p-amber-700);
@@ -11,8 +12,9 @@
 
 .edscout-card{
   padding: 1em;
-  background-color: var(--p-amber-100);
-  border-radius: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #ebe5dc;
+  border-radius: 12px;
   span{
     font-size: x-large;
     color: var(--p-amber-700);
@@ -21,8 +23,9 @@
 
 .cordscout-card{
   padding: 1em;
-  background-color: var(--p-yellow-200);
-  border-radius: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #ebe5dc;
+  border-radius: 12px;
   span{
     font-size: x-large;
     color: var(--p-amber-700);
@@ -31,8 +34,9 @@
 
 .teachers-card{
   padding: 1em;
-  background-color: var(--p-yellow-100);
-  border-radius: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #ebe5dc;
+  border-radius: 12px;
   span{
     font-size: x-large;
     color: var(--p-amber-700);
@@ -54,4 +58,8 @@ p, li{
   color: var(--p-zinc-700);
 }
 
-
+h2.quote {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.55;
+}

@@ -120,7 +120,7 @@ export const ONBOARDING_MODULES: OnboardingModuleDef[] = [
         (manualUrl
           ? `<a href="${manualUrl}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Abrir el manual de usuario</a>.<br><br>`
           : '') +
-        'Al terminar verás tus módulos y sus tareas (también en Menú → «Guía de inicio y logros»): completa cada uno para ganar su insignia.')
+        'Al terminar verás tus módulos y sus tareas (también en el menú → «Guía de inicio y logros»): completa cada uno para ganar su insignia.')
     ]
   },
   {

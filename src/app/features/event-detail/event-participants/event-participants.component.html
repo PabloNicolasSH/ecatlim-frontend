@@ -1,18 +1,17 @@
 <section class="bg-white rounded-2xl border border-[#EBE5DC] shadow-sm p-6 space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2 text-[#3D2E24]">
-      <i class="pi pi-users text-[#795221]"></i>
+      <i class="pi pi-users text-[#795221]" aria-hidden="true"></i>
       <h2 class="text-sm font-bold m-0">Personas inscritas</h2>
-      <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-[#F3E3C3] text-[#795221]">{{ participants().length }}</span>
+      <span class="text-xs font-black px-2.5 py-1 rounded-full bg-[#F3E3C3] text-[#795221]">{{ participants().length }}</span>
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
       @if (canTakeAttendance() && participants().length > 0) {
         <p-button
           label="Pasar lista"
-          icon="pi pi-check-square"
           size="small"
-          styleClass="!bg-[#633F17] !border-[#633F17] !rounded-xl font-bold"
+          styleClass="!bg-brand !border-brand !rounded-xl font-bold"
           (onClick)="takeAttendance.emit()"
         ></p-button>
       }
@@ -23,17 +22,17 @@
             type="button"
             (click)="showFullData.set(true)"
             class="px-3.5 py-1.5 rounded-full border-0 cursor-pointer text-xs font-bold flex items-center gap-1.5 transition-colors"
-            [class]="showFullData() ? 'bg-[#633F17] text-white' : 'bg-transparent text-[#8C7A6B] hover:text-[#633F17]'"
+            [class]="showFullData() ? 'bg-brand text-white' : 'bg-transparent text-muted hover:text-[#633F17]'"
           >
-            <i class="pi pi-table text-[11px]"></i> Todos los datos
+Todos los datos
           </button>
           <button
             type="button"
             (click)="showFullData.set(false)"
             class="px-3.5 py-1.5 rounded-full border-0 cursor-pointer text-xs font-bold flex items-center gap-1.5 transition-colors"
-            [class]="!showFullData() ? 'bg-[#633F17] text-white' : 'bg-transparent text-[#8C7A6B] hover:text-[#633F17]'"
+            [class]="!showFullData() ? 'bg-brand text-white' : 'bg-transparent text-muted hover:text-[#633F17]'"
           >
-            <i class="pi pi-th-large text-[11px]"></i> Solo nombre
+Solo nombre
           </button>
         </div>
       }
@@ -41,8 +40,8 @@
   </div>
 
   @if (participants().length === 0) {
-    <div class="bg-[#FAF8F5] border border-[#EBE5DC] rounded-2xl p-10 text-center text-[#8C7A6B] text-sm">
-      <i class="pi pi-inbox text-2xl text-[#C2B7AC] block mb-2"></i>
+    <div class="bg-[#FAF8F5] border border-[#EBE5DC] rounded-2xl p-10 text-center text-muted text-sm">
+      <i class="pi pi-inbox text-2xl text-[#C2B7AC] block mb-2" aria-hidden="true"></i>
       Todavía no hay inscripciones en este evento.
     </div>
   } @else if (showFullData()) {
@@ -69,13 +68,13 @@
               <app-user-avatar [avatarUrl]="p.avatarUrl" [label]="initials(p)" customSize="2.75rem"></app-user-avatar>
               <div class="flex flex-col">
                 <span class="font-bold text-base text-[#3D2E24]">{{ fullName(p) }}</span>
-                <span class="text-[0.85rem] text-[#8C7A6B]">{{ p.email }}</span>
+                <span class="text-[0.85rem] text-muted">{{ p.email }}</span>
               </div>
             </div>
           </td>
           <td class="text-[0.95rem] text-[#51453a]">{{ p.entityName || '—' }}</td>
           <td class="!text-center">
-            <span class="text-[11px] font-black uppercase px-3 py-1 rounded-full" [ngClass]="paymentStyle(p.paymentStatus).classes">
+            <span class="text-xs font-black px-3 py-1 rounded-full" [ngClass]="paymentStyle(p.paymentStatus).classes">
               {{ paymentStyle(p.paymentStatus).label }}
             </span>
           </td>
@@ -84,9 +83,9 @@
               <div class="flex flex-col gap-1.5">
                 @for (b of p.blocks; track b.code) {
                   <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EFEAE2] text-[#633F17] w-16 text-center" [pTooltip]="b.name">{{ b.code }}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#EFEAE2] text-[#633F17] w-16 text-center" [pTooltip]="b.name">{{ b.code }}</span>
                     @if (b.attendance) {
-                      <span class="text-[11px] font-black uppercase px-3 py-1 rounded-full" [ngClass]="attendanceStyle(b.attendance).classes">
+                      <span class="text-xs font-black px-3 py-1 rounded-full" [ngClass]="attendanceStyle(b.attendance).classes">
                         {{ attendanceStyle(b.attendance).label }}
                       </span>
                     } @else {

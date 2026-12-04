@@ -41,7 +41,6 @@ interface TypeMeta {
   accept: string;
   text: string;
   soft: string;
-  gradient: string;
 }
 
 type SortOption = 'recent' | 'name' | 'popular';
@@ -51,42 +50,42 @@ const RESOURCE_TYPE_META: Record<LearningResourceType, TypeMeta> = {
   BOOK: {
     label: 'Libro', plural: 'Libros', icon: 'pi pi-book', hint: 'Libros y manuales en PDF, EPUB...',
     accept: '',
-    text: 'text-[#8A4B2A]', soft: 'bg-[#F6E6DC]', gradient: 'from-[#EBCFBD] to-[#F9EFE8]'
+    text: 'text-[#8A4B2A]', soft: 'bg-[#F6E6DC]'
   },
   DOCUMENT: {
     label: 'Documento', plural: 'Documentos', icon: 'pi pi-file-pdf', hint: 'PDF, Word y otros documentos',
     accept: '.pdf,.doc,.docx,.odt,.txt,.rtf',
-    text: 'text-[#B9412F]', soft: 'bg-[#FBE9E5]', gradient: 'from-[#F8D9D2] to-[#FBEFEC]'
+    text: 'text-[#B9412F]', soft: 'bg-[#FBE9E5]'
   },
   PRESENTATION: {
     label: 'Presentación', plural: 'Presentaciones', icon: 'pi pi-desktop', hint: 'PowerPoint, Keynote, PDF...',
     accept: '.ppt,.pptx,.pps,.ppsx,.odp,.key,.pdf',
-    text: 'text-[#C2561A]', soft: 'bg-[#FCEADD]', gradient: 'from-[#F7D4BB] to-[#FDF3EB]'
+    text: 'text-[#C2561A]', soft: 'bg-[#FCEADD]'
   },
   IMAGE: {
     label: 'Imagen', plural: 'Imágenes', icon: 'pi pi-image', hint: 'Fotos, carteles, esquemas',
     accept: 'image/*',
-    text: 'text-[#1F7A6E]', soft: 'bg-[#E2F3F0]', gradient: 'from-[#CDEBE5] to-[#EEF8F6]'
+    text: 'text-[#1F7A6E]', soft: 'bg-[#E2F3F0]'
   },
   VIDEO_LINK: {
-    label: 'Vídeo', plural: 'Vídeos', icon: 'pi pi-video', hint: 'YouTube, Vimeo...',
+    label: 'Vídeo', plural: 'Vídeos', icon: 'pi pi-video', hint: 'YouTube, Vimeo…',
     accept: '',
-    text: 'text-[#7A3E9D]', soft: 'bg-[#F1E7F7]', gradient: 'from-[#E6D5F0] to-[#F7F0FB]'
+    text: 'text-[#7A3E9D]', soft: 'bg-[#F1E7F7]'
   },
   TEACHING_GUIDE: {
     label: 'Guía didáctica', plural: 'Guías didácticas', icon: 'pi pi-compass', hint: 'Guías y fichas de actividades',
     accept: '',
-    text: 'text-[#4F7A1F]', soft: 'bg-[#E9F3DC]', gradient: 'from-[#D6E8BC] to-[#F2F8E9]'
+    text: 'text-[#4F7A1F]', soft: 'bg-[#E9F3DC]'
   },
   LINK: {
     label: 'Enlace', plural: 'Enlaces', icon: 'pi pi-link', hint: 'Webs y recursos online',
     accept: '',
-    text: 'text-[#A2620F]', soft: 'bg-[#FBF0DC]', gradient: 'from-[#F6E2BC] to-[#FDF6E9]'
+    text: 'text-[#A2620F]', soft: 'bg-[#FBF0DC]'
   },
   TEMPLATE: {
-    label: 'Plantilla', plural: 'Plantillas', icon: 'pi pi-file-edit', hint: 'Word, Excel, PowerPoint...',
+    label: 'Plantilla', plural: 'Plantillas', icon: 'pi pi-file-edit', hint: 'Word, Excel, PowerPoint…',
     accept: '',
-    text: 'text-[#2F5D9E]', soft: 'bg-[#E6EEF8]', gradient: 'from-[#D5E2F4] to-[#F0F5FB]'
+    text: 'text-[#2F5D9E]', soft: 'bg-[#E6EEF8]'
   }
 };
 

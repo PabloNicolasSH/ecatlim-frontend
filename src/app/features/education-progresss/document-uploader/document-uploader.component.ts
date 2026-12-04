@@ -55,7 +55,7 @@ export class DocumentUploaderComponent {
 
   iconClass(slot: DocumentSlot): string {
     if (slot.type === 'ENTITY_APPROVAL') {
-      return this.documentOf(slot) ? 'text-emerald-600' : 'text-gray-400';
+      return this.documentOf(slot) ? 'text-emerald-600' : 'text-gray-500';
     }
     return 'text-[#795221]';
   }

@@ -2,7 +2,6 @@
   <div class="w-full flex justify-start">
     <p-button
       (onClick)="goBack()"
-      icon="pi pi-arrow-left"
       [label]="isEdit ? 'Volver al evento' : 'Volver a la agenda de eventos'"
       [rounded]="true"
       [outlined]="true"
@@ -13,31 +12,31 @@
 
 <div class="max-w-7xl mx-auto">
   <div class="w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-4">
-    <h1 class="text-3xl md:text-4xl font-black text-amber-800 tracking-tight min-w-max">
+    <h1 class="text-3xl md:text-4xl font-black text-amber-800 min-w-max">
       {{ isEdit ? 'Editar' : 'Crear' }} Evento
     </h1>
-    <div class="flex items-center justify-between gap-2 md:gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100 w-full lg:max-w-3xl">
+    <div class="flex items-center justify-between gap-2 md:gap-4 bg-white p-4 rounded-xl shadow-sm border border-line w-full lg:max-w-3xl">
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors"
               [ngClass]="step === 1 ? 'bg-cyan-950 text-white' : 'bg-cyan-100 text-cyan-900'">1</span>
-        <span class="text-xs md:text-sm font-bold tracking-tight hidden sm:inline" [ngClass]="step === 1 ? 'text-cyan-950' : 'text-gray-400'">Información general</span>
+        <span class="text-xs md:text-sm font-bold hidden sm:inline" [ngClass]="step === 1 ? 'text-cyan-950' : 'text-gray-500'">Información general</span>
       </div>
       <div class="h-px bg-gray-200 flex-1 mx-1"></div>
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors"
               [ngClass]="step === 2 ? 'bg-cyan-950 text-white' : 'bg-cyan-100 text-cyan-900'">2</span>
-        <span class="text-xs md:text-sm font-bold tracking-tight hidden sm:inline" [ngClass]="step === 2 ? 'text-cyan-950' : 'text-gray-400'">Inscripción y pago</span>
+        <span class="text-xs md:text-sm font-bold hidden sm:inline" [ngClass]="step === 2 ? 'text-cyan-950' : 'text-gray-500'">Inscripción y pago</span>
       </div>
       <div class="h-px bg-gray-200 flex-1 mx-1"></div>
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors"
               [ngClass]="step === 3 ? 'bg-cyan-950 text-white' : 'bg-cyan-100 text-cyan-900'">3</span>
-        <span class="text-xs md:text-sm font-bold tracking-tight hidden sm:inline" [ngClass]="step === 3 ? 'text-cyan-950' : 'text-gray-400'">Cronograma</span>
+        <span class="text-xs md:text-sm font-bold hidden sm:inline" [ngClass]="step === 3 ? 'text-cyan-950' : 'text-gray-500'">Cronograma</span>
       </div>
     </div>
   </div>
   @if (step === 1) {
-    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl p-4 md:p-8 border border-gray-100">
+    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl p-4 md:p-8 border border-line">
       <h3 class="text-xl md:text-2xl font-extrabold text-cyan-900 mb-6 flex items-center gap-2">
         Paso 1: Información General del Evento
       </h3>
@@ -57,7 +56,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <p-floatlabel variant="on">
             <p-date-picker
-              id="startDate"
+              inputId="startDate"
               formControlName="startDate"
               appendTo="body"
               styleClass="w-full"
@@ -70,7 +69,7 @@
             <label for="startDate">Fecha Inicio del Evento</label>
           </p-floatlabel>
           <p-floatlabel variant="on">
-            <p-date-picker id="endDate" formControlName="endDate" appendTo="body" styleClass="w-full" [minDate]="eventForm.value.startDate" required [showIcon]="true" [showTime]="true" [defaultDate]="defaultEndDate" [stepMinute]="5" [hideOnDateTimeSelect]="false"/>
+            <p-date-picker inputId="endDate" formControlName="endDate" appendTo="body" styleClass="w-full" [minDate]="eventForm.value.startDate" required [showIcon]="true" [showTime]="true" [defaultDate]="defaultEndDate" [stepMinute]="5" [hideOnDateTimeSelect]="false"/>
             <label for="endDate">Fecha Fin del Evento</label>
           </p-floatlabel>
         </div>
@@ -84,18 +83,19 @@
             </p-floatlabel>
 
             <p-floatlabel variant="on">
-              <p-select id="director" [options]="directors" optionLabel="fullName" formControlName="selectedDirector" appendTo="body" styleClass="w-full" required/>
+              <p-select inputId="director" ariaLabel="Dirección del Evento" [options]="directors" optionLabel="fullName" formControlName="selectedDirector" appendTo="body" styleClass="w-full" required/>
               <label for="director">Dirección del Evento</label>
             </p-floatlabel>
 
             <p-floatlabel variant="on">
-              <p-select id="educationStage" [options]="availableEducationStages" optionLabel="name" formControlName="selectedEducationStage" appendTo="body" styleClass="w-full" required/>
+              <p-select inputId="educationStage" ariaLabel="Etapa Formativa" [options]="availableEducationStages" optionLabel="name" formControlName="selectedEducationStage" appendTo="body" styleClass="w-full" required/>
               <label for="educationStage">Etapa Formativa</label>
             </p-floatlabel>
 
             <p-floatlabel variant="on">
               <p-autocomplete
                 inputId="location"
+                dropdownAriaLabel="Ver lugares sugeridos"
                 formControlName="location"
                 [suggestions]="filteredLocations"
                 (completeMethod)="searchLocations($event)"
@@ -116,7 +116,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
             <p-floatlabel variant="on">
-              <p-multi-select id="blocks" [options]="availableBlocks" formControlName="selectedBlocks" display="chip" [group]="true" [filter]="true" filterBy="label" appendTo="body" styleClass="w-full" scrollHeight="200px" (onChange)="onBlockSelectionChange($event)" required>
+              <p-multi-select inputId="blocks" [options]="availableBlocks" formControlName="selectedBlocks" display="chip" [group]="true" [filter]="true" filterBy="label" appendTo="body" styleClass="w-full" scrollHeight="200px" (onChange)="onBlockSelectionChange($event)" required>
                 <ng-template let-group pTemplate="group">
                   <div class="flex font-bold py-1"><span>{{ group.label }}</span></div>
                 </ng-template>
@@ -131,7 +131,7 @@
             </p-floatlabel>
 
             <p-floatlabel variant="on">
-              <p-multi-select id="facilitators" [options]="facilitators" optionLabel="fullName" formControlName="selectedFacilitators" display="chip" [filter]="true" filterBy="fullName" appendTo="body" styleClass="w-full" scrollHeight="200px" required>
+              <p-multi-select inputId="facilitators" [options]="facilitators" optionLabel="fullName" formControlName="selectedFacilitators" display="chip" [filter]="true" filterBy="fullName" appendTo="body" styleClass="w-full" scrollHeight="200px" required>
                 <ng-template let-user pTemplate="item">
                   <div class="flex items-center gap-2">
                     <span>{{ user.fullName }}</span>
@@ -146,7 +146,7 @@
           <div class="flex flex-col gap-3" id="event-collaborators">
             <div class="flex items-center justify-between">
               <span class="font-bold">Colaboradores</span>
-              <p-button label="Añadir colaborador" icon="pi pi-plus" size="small" [outlined]="true" (onClick)="addCollaborator()" />
+              <p-button label="Añadir colaborador" size="small" [outlined]="true" (onClick)="addCollaborator()" />
             </div>
             <div formArrayName="collaborators" class="flex flex-col gap-3">
               @for (c of collaborators.controls; track c; let i = $index) {
@@ -180,7 +180,7 @@
           <div class="flex flex-col gap-3" id="event-evas">
             <div class="flex items-center justify-between">
               <span class="font-bold">EVA</span>
-              <p-button label="Añadir EVA" icon="pi pi-plus" size="small" [outlined]="true" (onClick)="addEva()" />
+              <p-button label="Añadir EVA" size="small" [outlined]="true" (onClick)="addEva()" />
             </div>
             <div formArrayName="evas" class="flex flex-col gap-3">
               @for (e of evas.controls; track e; let i = $index) {
@@ -225,14 +225,14 @@
 
         <div class="flex justify-end gap-4">
           <p-button label="Limpiar" [outlined]="true" severity="secondary" (onClick)="resetForm()" />
-          <p-button label="Continuar" icon="pi pi-arrow-right" iconPos="right" (onClick)="nextStep()" />
+          <p-button label="Continuar" (onClick)="nextStep()" />
         </div>
       </form>
     </div>
   }
 
   @if (step === 2) {
-    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl p-4 md:p-8 border border-gray-100">
+    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl p-4 md:p-8 border border-line">
       <h3 class="text-xl md:text-2xl font-extrabold text-cyan-900 mb-6 flex items-center gap-2">
         Paso 2: Parámetros de Inscripción y Pago
       </h3>
@@ -240,18 +240,18 @@
       <form [formGroup]="eventForm" class="flex flex-col gap-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <p-floatlabel variant="on">
-            <p-date-picker id="dateOpenInscription" formControlName="dateOpenInscription" appendTo="body" styleClass="w-full" [showIcon]="true" [showTime]="true" required/>
+            <p-date-picker inputId="dateOpenInscription" formControlName="dateOpenInscription" appendTo="body" styleClass="w-full" [showIcon]="true" [showTime]="true" required/>
             <label for="dateOpenInscription">Apertura de Inscripciones</label>
           </p-floatlabel>
           <p-floatlabel variant="on">
-            <p-date-picker id="dateCloseInscription" formControlName="dateCloseInscription" appendTo="body" styleClass="w-full" [minDate]="eventForm.value.dateOpenInscription" [showIcon]="true" [showTime]="true" required/>
+            <p-date-picker inputId="dateCloseInscription" formControlName="dateCloseInscription" appendTo="body" styleClass="w-full" [minDate]="eventForm.value.dateOpenInscription" [showIcon]="true" [showTime]="true" required/>
             <label for="dateCloseInscription">Cierre de Inscripciones</label>
           </p-floatlabel>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <p-floatlabel variant="on">
-            <p-input-number id="cost" formControlName="cost" mode="currency" currency="EUR" locale="es-ES" class="w-full" required/>
+            <p-input-number inputId="cost" formControlName="cost" mode="currency" currency="EUR" locale="es-ES" class="w-full" required/>
             <label for="cost">Coste de la Actividad</label>
           </p-floatlabel>
           <p-floatlabel variant="on">
@@ -288,13 +288,13 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <p-floatlabel variant="on">
-            <p-input-number id="minParticipants" formControlName="minParticipants" [min]="1" class="w-full" required/>
+            <p-input-number inputId="minParticipants" formControlName="minParticipants" [min]="1" class="w-full" required/>
             <label for="minParticipants">Mínimo de Participantes</label>
           </p-floatlabel>
 
           <p-floatlabel variant="on" class="w-full md:col-span-2">
             <p-multi-select
-              id="notificationTarget"
+              inputId="notificationTarget"
               [options]="notificationTargets"
               optionLabel="label"
               optionValue="value"
@@ -309,12 +309,12 @@
         </div>
 
         <div class="mt-6 flex flex-col sm:flex-row justify-between gap-4">
-          <p-button label="Atrás" icon="pi pi-arrow-left" [outlined]="true" severity="secondary" (onClick)="prevStep()" class="w-full sm:w-auto" />
+          <p-button label="Atrás" [outlined]="true" severity="secondary" (onClick)="prevStep()" class="w-full sm:w-auto" />
 
           <div class="flex gap-4 w-full sm:w-auto justify-end">
-            <p-button label="Guardar como Borrador" [outlined]="true" [loading]="loading" severity="success" icon="pi pi-pencil" (onClick)="saveDraftEvent()" class="w-full sm:w-auto" />
-            <p-button label="Guardar" [outlined]="true" [loading]="loading" severity="success" icon="pi pi-save" (onClick)="saveEvent()" class="w-full sm:w-auto" />
-            <p-button label="Configurar Horarios" icon="pi pi-calendar" iconPos="right" (onClick)="nextStep()" class="w-full sm:w-auto" />
+            <p-button label="Guardar como Borrador" [outlined]="true" [loading]="loading" severity="success" (onClick)="saveDraftEvent()" class="w-full sm:w-auto" />
+            <p-button label="Guardar" [outlined]="true" [loading]="loading" severity="success" (onClick)="saveEvent()" class="w-full sm:w-auto" />
+            <p-button label="Configurar Horarios" (onClick)="nextStep()" class="w-full sm:w-auto" />
           </div>
         </div>
       </form>
