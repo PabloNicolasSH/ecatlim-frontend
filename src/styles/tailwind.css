@@ -1,6 +1,32 @@
 @import "tailwindcss";
 @theme {
   --color-ecatlim: var(--p-orange-500);
+  --color-muted: #716254;
+
+  /* The app's main colour, and the one border used by every card */
+  --color-brand: #a87347;
+  --color-brand-hover: #8b5f3a;
+  --color-line: #ebe5dc;
+
+  /* Stronger than the built-in curve, so UI responds at once */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Calm hierarchy: nothing heavier than semibold */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+
+  /* One radius rule: controls are small, cards are 12px */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.75rem;
+
+  /* Borders do the separating, shadows stay faint */
+  --shadow-sm: 0 1px 2px rgb(40 30 20 / 0.05);
+  --shadow-md: 0 1px 2px rgb(40 30 20 / 0.05);
+  --shadow-lg: 0 1px 2px rgb(40 30 20 / 0.05);
+  --shadow-xl: 0 1px 2px rgb(40 30 20 / 0.05);
+  --shadow-2xl: 0 1px 2px rgb(40 30 20 / 0.05);
 
   --color-amber-50: var(--p-amber-50);
   --color-amber-100: var(--p-amber-100);

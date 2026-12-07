@@ -131,7 +131,7 @@ export class StudentListComponent implements OnInit {
     const palette = [
       'bg-[#F3E3C3] text-[#795221]',
       'bg-[#d9a45b] text-[#3D2E24]',
-      'bg-[#633F17] text-white',
+      'bg-brand text-white',
       'bg-emerald-100 text-emerald-800',
       'bg-[#EFEAE2] text-[#633F17]'
     ];

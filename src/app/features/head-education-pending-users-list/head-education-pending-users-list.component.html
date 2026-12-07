@@ -1,7 +1,7 @@
 <div class="w-full space-y-5">
   <div>
     <h2 class="font-black text-xl text-[#3D2E24] m-0">Solicitudes de Alta</h2>
-    <p class="text-sm text-[#8C7A6B] mt-1 mb-0">
+    <p class="text-sm text-muted mt-1 mb-0">
       Estas personas dicen pertenecer a tu entidad y quieren unirse al aula. Gestiona su creación de usuarios.
     </p>
   </div>
@@ -41,11 +41,10 @@
         <td>
           <div class="flex gap-1 justify-end">
             <p-button
-              icon="pi pi-user-plus"
               label="Crear usuario"
               size="small"
               (onClick)="confirmDialog($event, 'Create User', pendingUser)"
-              styleClass="!bg-[#633F17] !border-[#633F17] !rounded-xl"
+              styleClass="!bg-brand !border-brand !rounded-xl"
             ></p-button>
             <p-button
               icon="pi pi-trash"
@@ -61,8 +60,8 @@
     </ng-template>
     <ng-template #emptymessage>
       <tr>
-        <td colspan="5" class="text-center !p-10 text-[#8C7A6B] text-sm">
-          <i class="pi pi-inbox text-2xl text-[#C2B7AC] block mb-2"></i>
+        <td colspan="5" class="text-center !p-10 text-muted text-sm">
+          <i class="pi pi-inbox text-2xl text-[#C2B7AC] block mb-2" aria-hidden="true"></i>
           No hay solicitudes de alta pendientes.
         </td>
       </tr>

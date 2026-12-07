@@ -2,13 +2,13 @@
   <div class="max-w-7xl mx-auto space-y-6">
 
     <div>
-      <h1 class="text-3xl font-extrabold text-ecatlim tracking-tight">Mi Progreso</h1>
-      <p class="text-xs text-[#8C7A6B] mt-1">Consulta el avance de tus etapas formativas y gestiona tus acreditaciones.</p>
+      <h1 class="text-3xl font-extrabold text-ecatlim">Mi Progreso</h1>
+      <p class="text-xs text-muted mt-1">Consulta el avance de tus etapas formativas y gestiona tus acreditaciones.</p>
     </div>
 
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#EBE5DC]">
       <div class="flex items-center gap-2 mb-4 text-ecatlim">
-        <i class="pi pi-sitemap text-sm"></i>
+        <i class="pi pi-sitemap text-sm" aria-hidden="true"></i>
         <h2 class="text-base font-bold text-ecatlim">Ruta de Formación</h2>
       </div>
 
@@ -26,10 +26,10 @@
           <div class="p-2 h-full">
             <div
               (click)="selectStage(stage)"
-              class="relative rounded-xl p-4 cursor-pointer transition-all duration-200 flex flex-col justify-between border h-full"
+              class="relative rounded-xl p-4 cursor-pointer transition duration-200 flex flex-col justify-between border h-full"
               [ngClass]="{
                 'bg-ecatlim text-white border-ecatlim shadow-md': selectedStage()?.id === stage.id,
-                'bg-[#EFEAE2] text-[#3D2E24] border-[#E5DDD2] hover:border-[#795221]': selectedStage()?.id !== stage.id && stage.isEnabled,
+                'bg-[#EFEAE2] text-[#3D2E24] border-[#E5DDD2] hover:border-brand': selectedStage()?.id !== stage.id && stage.isEnabled,
                 'bg-[#ECEAE6] text-[#A69B91] border-[#E2DFD9] opacity-60 cursor-not-allowed': !stage.isEnabled
               }"
             >
@@ -38,11 +38,11 @@
                   class="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
                   [ngClass]="selectedStage()?.id === stage.id ? 'bg-white/10 text-white' : 'bg-white/60 text-[#795221]'"
                 >
-                  <i [class]="stage.status === 'COMPLETED' ? 'pi pi-check-circle' : 'pi pi-graduation-cap'"></i>
+                  <i [class]="stage.status === 'COMPLETED' ? 'pi pi-check-circle' : 'pi pi-graduation-cap'" aria-hidden="true"></i>
                 </div>
 
                 <span
-                  class="text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-widest"
+                  class="text-xs font-black px-2 py-0.5 rounded"
                   [ngClass]="{
                     'bg-white/20 text-white': selectedStage()?.id === stage.id,
                     'bg-white/80 text-[#795221]': selectedStage()?.id !== stage.id && stage.status === 'COMPLETED',
@@ -54,7 +54,7 @@
               </div>
 
               <div class="mt-5">
-                <h3 class="font-extrabold text-xl leading-snug">{{ stage.name }}</h3>
+                <h3 class="font-extrabold text-xl leading-snug"><button type="button" class="text-left cursor-pointer disabled:cursor-not-allowed" [disabled]="!stage.isEnabled" [attr.aria-pressed]="selectedStage()?.id === stage.id">{{ stage.name }}</button></h3>
               </div>
             </div>
           </div>
@@ -64,23 +64,23 @@
 
     @if (selectedStage()?.status === 'ENROLLED' || selectedStage()?.status === 'IN_PROGRESS' || selectedStage()?.status === 'COMPLETED') {
 
-      <div class="flex justify-between items-center px-1 mt-6 animate-fade-in">
+      <div class="flex justify-between items-center px-1 mt-6">
         <h2 class="text-xl font-black text-[#3D2E24] flex items-center gap-2">
-          <i [class]="selectedStage()?.status === 'COMPLETED' ? 'pi pi-check-circle text-emerald-600' : 'pi pi-graduation-cap text-[#795221]'"></i>
+          <i [class]="selectedStage()?.status === 'COMPLETED' ? 'pi pi-check-circle text-emerald-600' : 'pi pi-graduation-cap text-[#795221]'" aria-hidden="true"></i>
           Mi paso por {{ selectedStage()?.name || 'Formación Scout' }}
         </h2>
-        <span class="text-[11px] font-bold text-[#795221] bg-[#EFEAE2] px-3 py-1 rounded-full border border-[#E5DDD2]">
+        <span class="text-xs font-bold text-[#795221] bg-[#EFEAE2] px-3 py-1 rounded-full border border-[#E5DDD2]">
           {{ activeEnrollment()?.modules?.length || 0 }} Módulos totales
         </span>
       </div>
 
-      <div class="grid grid-cols-12 gap-6 animate-fade-in">
+      <div class="grid grid-cols-12 gap-6">
 
         <div class="col-span-12 lg:col-span-8 space-y-6">
           <div class="space-y-3">
             @for (module of activeEnrollment()?.modules; track module.code) {
               <div
-                class="rounded-2xl border transition-all overflow-hidden"
+                class="rounded-2xl border transition overflow-hidden"
                 [ngClass]="{
               'bg-[#FFFDF9] border-[#EADFCF] shadow-sm': expandedModuleCode() === module.code,
               'bg-white border-[#EBE5DC]': expandedModuleCode() !== module.code
@@ -100,11 +100,11 @@
                   }"
                     >
                       @if (getModuleStatus(module) === 'Superada') {
-                        <i class="pi pi-check text-xs text-white"></i>
+                        <i class="pi pi-check text-xs text-white" aria-hidden="true"></i>
                       } @else if (getModuleStatus(module) === 'En Curso') {
-                        <i class="pi pi-ellipsis-h text-xs"></i>
+                        <i class="pi pi-ellipsis-h text-xs" aria-hidden="true"></i>
                       } @else {
-                        <i class="pi pi-lock text-xs"></i>
+                        <i class="pi pi-lock text-xs" aria-hidden="true"></i>
                       }
                     </div>
 
@@ -116,9 +116,8 @@
                   </div>
 
                   <i
-                    class="pi pi-chevron-down text-xs text-[#8C7A6B] transition-transform duration-300"
-                    [class.rotate-180]="expandedModuleCode() === module.code"
-                  ></i>
+                    class="pi pi-chevron-down text-xs text-muted transition-transform duration-200"
+                    [class.rotate-180]="expandedModuleCode() === module.code" aria-hidden="true"></i>
                 </button>
 
                 @if (expandedModuleCode() === module.code) {
@@ -135,8 +134,7 @@
                                 'pi-check-circle text-emerald-600 font-bold': block.status === 'Superada',
                                 'pi-graduation-cap text-[#D89052]': block.status === 'En Curso',
                                 'pi-circle text-[#C2B7AC]': block.status === 'Pendiente'
-                              }"
-                                ></i>
+                              }" aria-hidden="true"></i>
                                 <span class="font-bold text-[12px]">{{ block.code }} {{ block.name }}</span>
                               </div>
 
@@ -144,7 +142,7 @@
                                 @if (block.recognizable && block.status !== 'Superada') {
                                   <button
                                     type="button"
-                                    class="text-[10px] font-bold bg-white border rounded-full px-2.5 py-1 cursor-pointer hover:bg-[#EFEAE2] flex items-center gap-1"
+                                    class="text-xs font-bold bg-white border rounded-full px-2.5 py-1 cursor-pointer hover:bg-[#EFEAE2] flex items-center gap-1"
                                     [ngClass]="{
                                       'text-[#633F17] border-[#EBE5DC]': !block.recognition || block.recognition.status === 'REJECTED',
                                       'text-amber-800 border-amber-300': block.recognition?.status === 'PENDING_REVIEW',
@@ -152,21 +150,20 @@
                                     }"
                                     (click)="openRecognition(block)"
                                   >
-                                    <i class="pi pi-verified text-[9px]"></i>
                                     {{ block.recognition && block.recognition.status !== 'REJECTED' ? recognitionLabels[block.recognition.status] : 'Convalidar' }}
                                   </button>
                                 }
                                 @if (block.status === 'Superada') {
                                   <button
                                     type="button"
-                                    class="text-[10px] font-bold text-[#633F17] bg-white border border-[#EBE5DC] rounded-full px-2.5 py-1 cursor-pointer hover:bg-[#EFEAE2] flex items-center gap-1"
+                                    class="text-xs font-bold text-[#633F17] bg-white border border-[#EBE5DC] rounded-full px-2.5 py-1 cursor-pointer hover:bg-[#EFEAE2] flex items-center gap-1"
                                     (click)="downloadBlockCertificate(block)"
                                   >
-                                    <i class="pi pi-download text-[9px]"></i> Certificado
+Certificado
                                   </button>
                                 }
                               <span
-                                class="text-[9px] font-black uppercase px-2 py-0.5 rounded"
+                                class="text-xs font-black px-2 py-0.5 rounded"
                                 [ngClass]="{
                               'bg-emerald-100 text-emerald-800': block.status === 'Superada',
                               'bg-amber-100 text-amber-800': block.status === 'En Curso',
@@ -181,12 +178,12 @@
                             @if (block.activities && block.activities.length > 0) {
                               <div class="pl-6 space-y-1">
                                 @for (act of block.activities; track act.name) {
-                                  <div class="flex items-center justify-between text-[11px] text-[#6E5D50]">
+                                  <div class="flex items-center justify-between text-xs text-[#6E5D50]">
                                 <span class="flex items-center gap-1.5">
-                                  <i class="pi pi-minus text-[8px] text-[#C2B7AC]"></i>
+                                  <i class="pi pi-minus text-[8px] text-[#C2B7AC]" aria-hidden="true"></i>
                                   <span>{{ act.name }}</span>
                                 </span>
-                                    <span class="text-[9px] font-bold text-[#8C7A6B]">{{ act.result || (act.completed ? 'Apto' : 'Pendiente') }}</span>
+                                    <span class="text-xs font-bold text-muted">{{ act.result || (act.completed ? 'Apto' : 'Pendiente') }}</span>
                                   </div>
                                 }
                               </div>
@@ -194,7 +191,7 @@
                           </div>
                         }
                       } @else {
-                        <p class="text-xs italic text-[#8C7A6B] py-2">Sin bloques asignados en este módulo.</p>
+                        <p class="text-xs italic text-muted py-2">Sin bloques asignados en este módulo.</p>
                       }
                     </div>
                   </div>
@@ -206,13 +203,13 @@
           @if (activeEnrollment()?.documents?.stageCertificate; as stageCertificate) {
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-[#EBE5DC] flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <i class="pi pi-graduation-cap text-xl text-emerald-600"></i>
+                <i class="pi pi-graduation-cap text-xl text-emerald-600" aria-hidden="true"></i>
                 <div>
                   <h3 class="text-sm font-bold text-[#3D2E24] m-0">Certificado de etapa</h3>
-                  <p class="text-xs text-[#8C7A6B] m-0">Emitido por la gestión de la escuela</p>
+                  <p class="text-xs text-muted m-0">Emitido por la gestión de la escuela</p>
                 </div>
               </div>
-              <p-button label="Descargar" icon="pi pi-download" size="small" (onClick)="downloadStageCertificate(stageCertificate)"></p-button>
+              <p-button label="Descargar" size="small" (onClick)="downloadStageCertificate(stageCertificate)"></p-button>
             </div>
           }
 
@@ -234,17 +231,17 @@
             <img
               src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80"
               alt="Fototeca Scout"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              class="absolute inset-0 w-full h-full object-cover"
             />
             <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
-              <i class="pi pi-images text-xl text-amber-200 mb-1"></i>
+              <i class="pi pi-images text-xl text-amber-200 mb-1" aria-hidden="true"></i>
               <h4 class="font-black text-base">Fototeca de Formación</h4>
-              <p class="text-[10px] text-gray-200 opacity-90 mt-0.5 leading-snug">Revive tus momentos y descarga tus certificados grupales.</p>
+              <p class="text-xs text-gray-200 opacity-90 mt-0.5 leading-snug">Revive tus momentos y descarga tus certificados grupales.</p>
             </div>
           </div>
 
-          <div class="bg-[#633F17] text-white p-5 rounded-2xl shadow-sm text-left space-y-2">
-            <span class="text-[9px] font-black uppercase tracking-widest opacity-75">Asistencia</span>
+          <div class="bg-brand text-white p-5 rounded-2xl shadow-sm text-left space-y-2">
+            <span class="text-xs font-black opacity-75">Asistencia</span>
             <p class="text-xs leading-relaxed font-medium">
               ¿Tienes dudas sobre los requisitos de tu etapa actual? Contacta con tu tutor de formación.
             </p>
@@ -253,7 +250,6 @@
                 href="mailto:ecatlim@scoutsdecanarias.org?subject=Consulta%20sobre%20Etapa%20Formativa%20ECATLIM"
                 class="w-full py-2 bg-white text-[#633F17] text-xs font-black rounded-full hover:bg-amber-50 transition-colors border-0 cursor-pointer shadow-sm flex items-center justify-center gap-2 no-underline"
               >
-                <i class="pi pi-envelope text-xs"></i>
                 Solicitar Ayuda
               </a>
             </div>
@@ -263,21 +259,20 @@
       </div>
 
     } @else {
-      <div class="mt-8 bg-white p-8 rounded-2xl shadow-sm border border-[#EBE5DC] text-center flex flex-col items-center justify-center py-20 animate-fade-in">
+      <div class="mt-8 bg-white p-8 rounded-2xl shadow-sm border border-[#EBE5DC] text-center flex flex-col items-center justify-center py-20">
         <div class="w-20 h-20 bg-[#EFEAE2] rounded-full flex items-center justify-center mb-5 text-[#795221]">
-          <i class="pi pi-compass text-3xl"></i>
+          <i class="pi pi-compass text-3xl" aria-hidden="true"></i>
         </div>
 
         <h3 class="text-xl font-black text-[#3D2E24] mb-2">Empieza tu etapa de {{ selectedStage()?.name || 'Formación Scout' }}</h3>
 
-        <p class="text-sm text-[#8C7A6B] max-w-md">
+        <p class="text-sm text-muted max-w-md">
           Aún no estás inscrito en esta formación. Haz clic en el botón de <strong>Inscribirme</strong> para desbloquear el temario, la documentación y empezar a registrar tu progreso.
         </p>
 
         <div class="pt-4 mt-auto">
           <p-button
             label="Inscribirme"
-            icon="pi pi-lock-open"
             size="small"
 
             (onClick)="enrollInStage(); $event.stopPropagation()"

@@ -1,7 +1,7 @@
 <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#EBE5DC] space-y-4">
 
   <div class="flex items-center gap-2 text-[#3D2E24]">
-    <i class="pi pi-folder text-[#795221]"></i>
+    <i class="pi pi-folder text-[#795221]" aria-hidden="true"></i>
     <h3 class="text-sm font-bold">Documentación y Archivos</h3>
   </div>
 
@@ -12,12 +12,12 @@
       <div class="p-4 rounded-xl border border-[#EBE5DC] bg-[#FAF8F5] flex flex-col justify-between gap-3 min-h-28">
         <div class="flex justify-between items-start gap-2">
           <div class="flex items-center gap-2">
-            <i class="pi text-sm" [ngClass]="[slot.icon, iconClass(slot)]"></i>
+            <i class="pi text-sm" [ngClass]="[slot.icon, iconClass(slot)]" aria-hidden="true"></i>
             <span class="text-xs font-bold text-[#3D2E24]">{{ slot.title }}</span>
           </div>
 
           <span
-            class="text-[9px] font-black uppercase px-2 py-0.5 rounded"
+            class="text-xs font-black px-2 py-0.5 rounded"
             [ngClass]="doc ? 'bg-emerald-100 text-emerald-800' : 'bg-[#F3E3C3] text-[#795221]'"
           >
             {{ doc ? 'Entregado' : 'Pendiente' }}
@@ -25,7 +25,7 @@
         </div>
 
         @if (doc) {
-          <p class="text-[10px] text-[#8C7A6B] truncate m-0" [title]="doc.name">
+          <p class="text-xs text-muted truncate m-0" [title]="doc.name">
             {{ doc.name }} · {{ doc.uploadDate | date: 'dd/MM/yyyy' }}
           </p>
         }
@@ -46,7 +46,7 @@
               class="flex-1 py-1 text-xs font-bold border border-[#D9CFC4] bg-white text-[#5C4D42] rounded-lg hover:bg-gray-50 cursor-pointer flex items-center justify-center gap-1 no-underline"
               title="Descargar plantilla base"
             >
-              <i class="pi pi-download text-[10px]"></i> Plantilla
+Plantilla
             </a>
           }
 
@@ -54,9 +54,9 @@
             <button
               (click)="fileInput.click()"
               [disabled]="uploading() === slot.type"
-              class="flex-1 py-1 text-xs font-bold bg-[#633F17] text-white rounded-lg hover:bg-[#4D3112] border-0 cursor-pointer flex items-center justify-center gap-1 disabled:opacity-60"
+              class="flex-1 py-1 text-xs font-bold bg-brand text-white rounded-lg hover:bg-brand-hover border-0 cursor-pointer flex items-center justify-center gap-1 disabled:opacity-60"
             >
-              <i class="pi text-[10px]" [ngClass]="uploading() === slot.type ? 'pi-spin pi-spinner' : 'pi-upload'"></i> Subir
+              @if (uploading() === slot.type) { <i class="pi pi-spin pi-spinner text-xs" aria-hidden="true"></i> } Subir
             </button>
           } @else {
             @if (canView(doc)) {
@@ -65,7 +65,7 @@
                 class="flex-1 py-1 text-xs font-bold border border-[#D9CFC4] bg-white text-[#5C4D42] rounded-lg hover:bg-gray-50 cursor-pointer flex items-center justify-center gap-1"
                 title="Ver archivo"
               >
-                <i class="pi pi-eye text-[10px]"></i> Ver
+                Ver
               </button>
             }
 
@@ -74,18 +74,18 @@
               class="py-1 px-2.5 text-xs font-bold border border-[#D9CFC4] bg-white text-[#5C4D42] rounded-lg hover:bg-gray-50 cursor-pointer flex items-center justify-center gap-1"
               [ngClass]="{'flex-1': !canView(doc)}"
               title="Descargar archivo"
+              aria-label="Descargar archivo"
             >
-              <i class="pi pi-download text-[10px]"></i>
-              @if (!canView(doc)) { Descargar }
+              @if (canView(doc)) { <i class="pi pi-download text-xs" aria-hidden="true"></i> } @else { Descargar }
             </button>
 
             <button
               (click)="fileInput.click()"
               [disabled]="uploading() === slot.type"
-              class="py-1 px-2.5 text-xs font-bold bg-[#633F17] text-white rounded-lg hover:bg-[#4D3112] border-0 cursor-pointer flex items-center justify-center gap-1 disabled:opacity-60"
+              class="py-1 px-2.5 text-xs font-bold bg-brand text-white rounded-lg hover:bg-brand-hover border-0 cursor-pointer flex items-center justify-center gap-1 disabled:opacity-60"
               title="Reemplazar archivo existente"
             >
-              <i class="pi text-[10px]" [ngClass]="uploading() === slot.type ? 'pi-spin pi-spinner' : 'pi-refresh'"></i> Sustituir
+              @if (uploading() === slot.type) { <i class="pi pi-spin pi-spinner text-xs" aria-hidden="true"></i> } Sustituir
             </button>
           }
         </div>

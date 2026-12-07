@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../testing/test-providers';
 
 import {RegisterRequestComponent} from './register-request.component';
 
@@ -8,7 +9,8 @@ describe('RegisterRequestComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisterRequestComponent]
+      imports: [RegisterRequestComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

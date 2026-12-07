@@ -43,13 +43,12 @@
   height: 18px;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.2);
-  transition: background-color 0.2s, transform 0.1s;
+  transition: background-color 150ms ease;
   cursor: pointer;
 }
 
 .remove-icon-container:hover {
   background-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.1);
 }
 
 .remove-icon-container i {

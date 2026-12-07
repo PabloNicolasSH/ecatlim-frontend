@@ -86,17 +86,17 @@
             }"
             >
               @if (message.pending) {
-                <i class="pi pi-clock text-[0.70rem]"></i>
+                <i class="pi pi-clock text-[0.70rem]" aria-hidden="true"></i>
               } @else {
                 <span>{{ message.ts | date:'HH:mm' }}</span>
                 @if (canDelete(message)) {
-                  <button
+                  <button aria-label="Eliminar mensaje"
                     type="button"
                     class="ml-1 hover:text-red-500 cursor-pointer"
                     title="Eliminar mensaje"
                     (click)="deleteMessage(message)"
                   >
-                    <i class="pi pi-trash text-[0.70rem]"></i>
+                    <i class="pi pi-trash text-[0.70rem]" aria-hidden="true"></i>
                   </button>
                 }
               }
@@ -107,11 +107,11 @@
       }
     }
     @if (showScrollToBottom) {
-      <button
+      <button aria-label="Ir al último mensaje"
         (click)="scrollToBottom()"
         class="scroll-bottom-btn"
       >
-        <i class="pi pi-arrow-down text-white text-base"></i>
+        <i class="pi pi-arrow-down text-white text-base" aria-hidden="true"></i>
       </button>
     }
   </div>

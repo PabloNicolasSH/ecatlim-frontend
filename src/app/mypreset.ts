@@ -335,7 +335,7 @@ export const MyPreset = definePreset(Aura, {
                 paddingX: "0.875rem",
                 paddingY: "0.75rem"
             },
-            borderRadius: "{border.radius.md}",
+            borderRadius: "{border.radius.lg}",
             focusRing: {
                 width: "{focus.ring.width}",
                 style: "{focus.ring.style}",
@@ -408,9 +408,9 @@ export const MyPreset = definePreset(Aura, {
                 surface: {
                     0: "#ffffff",
                     50: "#f7f9fa",
-                    100: "#dae1e7",
-                    200: "#bdc9d4",
-                    300: "#a0b1c1",
+                    100: "#f1ece6",
+                    200: "#e8e1d8",
+                    300: "#d9cfc4",
                     400: "#8299ae",
                     500: "#65819b",
                     600: "#566e84",
@@ -1033,12 +1033,12 @@ export const MyPreset = definePreset(Aura, {
                 light: {
                     root: {
                         primary: {
-                            background: "{primary.color}",
-                            hoverBackground: "{primary.hover.color}",
-                            activeBackground: "{primary.active.color}",
-                            borderColor: "{primary.color}",
-                            hoverBorderColor: "{primary.hover.color}",
-                            activeBorderColor: "{primary.active.color}",
+                            background: "{amber.600}",
+                            hoverBackground: "{amber.700}",
+                            activeBackground: "{amber.800}",
+                            borderColor: "{amber.600}",
+                            hoverBorderColor: "{amber.700}",
+                            activeBorderColor: "{amber.800}",
                             color: "{primary.contrast.color}",
                             hoverColor: "{primary.contrast.color}",
                             activeColor: "{primary.contrast.color}",
@@ -1054,8 +1054,8 @@ export const MyPreset = definePreset(Aura, {
                             borderColor: "{surface.100}",
                             hoverBorderColor: "{surface.200}",
                             activeBorderColor: "{surface.300}",
-                            color: "{surface.600}",
-                            hoverColor: "{surface.700}",
+                            color: "#4d3a2a",
+                            hoverColor: "#3d2e24",
                             activeColor: "{surface.800}",
                             focusRing: {
                                 color: "transparent",
@@ -1163,8 +1163,8 @@ export const MyPreset = definePreset(Aura, {
                         secondary: {
                             hoverBackground: "{surface.50}",
                             activeBackground: "{surface.100}",
-                            borderColor: "{surface.200}",
-                            color: "{surface.500}"
+                            borderColor: "#d9cfc4",
+                            color: "#4d3a2a"
                         },
                         success: {
                             hoverBackground: "{green.50}",
@@ -1645,7 +1645,7 @@ export const MyPreset = definePreset(Aura, {
         card: {
             root: {
                 background: "{content.background}",
-                borderRadius: "{border.radius.lg}",
+                borderRadius: "{border.radius.xl}",
                 color: "{content.color}",
                 shadow: "0 .125rem .25rem rgba(0,0,0,.075)"
             },
@@ -2254,7 +2254,7 @@ export const MyPreset = definePreset(Aura, {
                 background: "{overlay.modal.background}",
                 borderColor: "{overlay.modal.border.color}",
                 color: "{overlay.modal.color}",
-                borderRadius: "{overlay.modal.border.radius}",
+                borderRadius: "{border.radius.xl}",
                 shadow: "{overlay.modal.shadow}"
             },
             header: {
@@ -3755,7 +3755,7 @@ export const MyPreset = definePreset(Aura, {
                 background: "{overlay.popover.background}",
                 borderColor: "{overlay.popover.border.color}",
                 color: "{overlay.popover.color}",
-                borderRadius: "{overlay.popover.border.radius}",
+                borderRadius: "{border.radius.xl}",
                 shadow: "{overlay.popover.shadow}",
                 gutter: "10px",
                 arrowOffset: "1.25rem"

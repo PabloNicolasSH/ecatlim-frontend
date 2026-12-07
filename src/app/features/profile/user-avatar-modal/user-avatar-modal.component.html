@@ -25,7 +25,6 @@
           @if (files && files.length > 0) {
             <p-button
               (onClick)="clearCallback(); imagePreview = null; selectedFile = null"
-              icon="pi pi-trash"
               label="Quitar"
               [rounded]="true"
               [outlined]="true"
@@ -38,7 +37,7 @@
 
       <ng-template #content let-files>
         @if (files && files.length > 0) {
-          <div class="flex flex-col items-center justify-center py-4 w-full animate-fade-in">
+          <div class="flex flex-col items-center justify-center py-4 w-full">
             <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-orange-200 shadow-sm">
               <img [src]="files[0].objectURL" alt="Preview" class="w-full h-full object-cover"/>
             </div>
@@ -47,22 +46,21 @@
               {{ files[0].name }}
             </span>
             <span class="text-xs font-medium text-[#aa642a] mt-1 flex items-center gap-1">
-              <i class="pi pi-check-circle"></i> Lista para guardar
+              <i class="pi pi-check-circle" aria-hidden="true"></i> Lista para guardar
             </span>
           </div>
         }
       </ng-template>
 
       <ng-template #empty>
-        <div class="flex items-center justify-center flex-col py-6 w-full text-center text-gray-400 min-h-[130px]">
-          <i class="pi pi-cloud-upload text-4xl mb-3 text-gray-300"></i>
+        <div class="flex items-center justify-center flex-col py-6 w-full text-center text-gray-500 min-h-[130px]">
+          <i class="pi pi-cloud-upload text-4xl mb-3 text-gray-300" aria-hidden="true"></i>
           <p class="text-sm font-semibold text-gray-700 m-0">
             Arrastra una imagen aquí
           </p>
-          <p class="text-xs text-gray-400 mt-1 mb-0">Sube archivos JPG o PNG</p>
+          <p class="text-xs text-gray-500 mt-1 mb-0">Sube archivos JPG o PNG</p>
           <p-button
             label="O selecciona un Archivo"
-            icon="pi pi-upload"
             (onClick)="fileUpload.choose()"
             [rounded]="true"
             [outlined]="true"

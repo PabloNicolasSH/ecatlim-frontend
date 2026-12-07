@@ -3,22 +3,21 @@
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
     <div>
       <h1 class="font-black text-3xl text-[#3D2E24] m-0">Entidades</h1>
-      <p class="text-sm text-[#8C7A6B] mt-1 mb-0">
+      <p class="text-sm text-muted mt-1 mb-0">
         Entidades de las que proceden las personas que reciben formación en la ECATLIM.
       </p>
     </div>
     <p-button
-      icon="pi pi-plus"
       label="Añadir Entidad"
       (onClick)="showDialog()"
-      styleClass="!bg-[#633F17] !border-[#633F17] !rounded-xl font-bold"
+      styleClass="!bg-brand !border-brand !rounded-xl font-bold"
     ></p-button>
   </div>
 
   <div class="bg-white rounded-2xl border border-[#EBE5DC] shadow-sm p-3 flex flex-col lg:flex-row lg:items-center gap-3">
     <p-iconfield class="flex-1">
       <p-inputicon class="pi pi-search" />
-      <input
+      <input aria-label="Buscar entidades"
         pInputText
         type="text"
         class="w-full !rounded-xl"
@@ -28,7 +27,7 @@
       />
     </p-iconfield>
 
-    <p-select
+    <p-select ariaLabel="Provincia"
       [options]="provinceOptions()"
       optionLabel="label"
       optionValue="value"
@@ -41,7 +40,7 @@
     />
 
     <div class="flex items-center gap-1">
-      <p-select
+      <p-select ariaLabel="Ordenar por"
         [options]="sortOptions"
         optionLabel="label"
         optionValue="value"
@@ -52,7 +51,7 @@
         placeholder="Ordenar por"
       >
         <ng-template #selectedItem let-selected>
-          <span class="text-[#8C7A6B]">Ordenar por:</span> <span class="font-semibold">{{ selected.label }}</span>
+          <span class="text-muted">Ordenar por:</span> <span class="font-semibold">{{ selected.label }}</span>
         </ng-template>
       </p-select>
       <p-button
@@ -68,7 +67,6 @@
     @if (hasActiveFilters()) {
       <p-button
         label="Limpiar"
-        icon="pi pi-filter-slash"
         severity="secondary"
         [text]="true"
         (onClick)="clearFilters()"
@@ -102,7 +100,7 @@
         <td class="font-bold text-[#3D2E24]">{{ entity.name }}{{ entity.groupNumber ? " " + entity.groupNumber : "" }}</td>
         <td class="text-xs text-[#51453a]">{{ entity.email }}</td>
         <td>
-          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#F3E3C3] text-[#795221]">{{ provinceName(entity.provinceId) }}</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F3E3C3] text-[#795221]">{{ provinceName(entity.provinceId) }}</span>
         </td>
         <td>
           <div class="flex gap-1 justify-end">
@@ -128,8 +126,8 @@
     </ng-template>
     <ng-template #emptymessage>
       <tr>
-        <td colspan="4" class="text-center !p-10 text-[#8C7A6B] text-sm">
-          <i class="pi pi-search text-2xl text-[#C2B7AC] block mb-2"></i>
+        <td colspan="4" class="text-center !p-10 text-muted text-sm">
+          <i class="pi pi-search text-2xl text-[#C2B7AC] block mb-2" aria-hidden="true"></i>
           Ninguna entidad coincide con los filtros aplicados.
         </td>
       </tr>

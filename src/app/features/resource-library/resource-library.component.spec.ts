@@ -1,4 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {TEST_PROVIDERS} from '../../../testing/test-providers';
 
 import {ResourceLibraryComponent} from './resource-library.component';
 
@@ -8,7 +9,8 @@ describe('ResourceLibraryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ResourceLibraryComponent]
+      imports: [ResourceLibraryComponent],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

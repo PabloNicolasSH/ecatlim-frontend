@@ -1,6 +1,6 @@
 <div class="ps-14 pe-14">
   <div class="flex flex-row gap-4 items-center">
-    <p-button
+    <p-button ariaLabel="Volver al panel de formación"
       routerLink="/app/formacion"
       class="text-xl"
       icon="pi pi-arrow-left"
@@ -23,7 +23,6 @@
         @if (canManageStages) {
           <div class="flex items-center justify-end">
             <p-button
-              icon="pi pi-plus"
               routerLink="/app/oferta-educativa/crear-etapa-educativa"
               label="Añadir Etapa Formativa"
             ></p-button>

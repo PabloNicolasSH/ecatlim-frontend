@@ -5,12 +5,12 @@
         <div class="h-36 bg-white rounded-xl border border-[#d5c3b5]/30"></div>
         <div class="h-36 bg-white rounded-xl border border-[#d5c3b5]/30"></div>
         <div class="h-36 bg-white rounded-xl border border-[#d5c3b5]/30"></div>
-        <div class="col-span-1 md:col-span-3 h-52 bg-[#9c6a33]/40 rounded-xl"></div>
+        <div class="col-span-1 md:col-span-3 h-52 bg-brand/40 rounded-xl"></div>
       </div>
-      <div class="col-span-12 lg:col-span-4 h-96 bg-[#7d7361]/40 rounded-xl"></div>
+      <div class="col-span-12 lg:col-span-4 h-96 bg-white border border-line rounded-xl"></div>
     </div>
-    <p class="text-center text-sm text-[#8C7A6B] mt-6 flex items-center justify-center gap-2">
-      <i class="pi pi-spin pi-spinner text-[#795221]"></i> Cargando el panel de formación...
+    <p class="text-center text-sm text-muted mt-6 flex items-center justify-center gap-2">
+      <i class="pi pi-spin pi-spinner text-[#795221]" aria-hidden="true"></i> Cargando el panel de formación…
     </p>
   </div>
 } @else if (dashboard()) {
@@ -20,17 +20,10 @@
 
       <div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
 
-        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between hover:-translate-y-0.5 transition-transform p-4 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between p-4 shadow-sm">
           <div class="flex justify-between items-start">
             <div class="p-2 bg-[#f9dec3] rounded-lg text-[#554430]">
-              <i class="pi pi-users text-lg"></i>
-            </div>
-            <div class="flex items-end gap-0.5 h-8 text-[#7f521d]">
-              <div class="w-1 bg-current rounded-t h-[40%]"></div>
-              <div class="w-1 bg-current rounded-t h-[60%]"></div>
-              <div class="w-1 bg-current rounded-t h-[50%]"></div>
-              <div class="w-1 bg-current rounded-t h-[80%]"></div>
-              <div class="w-1 bg-current rounded-t h-full"></div>
+              <i class="pi pi-users text-lg" aria-hidden="true"></i>
             </div>
           </div>
           <div class="mt-2">
@@ -39,34 +32,26 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between hover:-translate-y-0.5 transition-transform p-4 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between p-4 shadow-sm">
           <div class="flex justify-between items-start">
             <div class="p-2 bg-[#eee1cb] rounded-lg text-[#4e4636]">
-              <i class="pi pi-calendar text-lg"></i>
+              <i class="pi pi-calendar text-lg" aria-hidden="true"></i>
             </div>
           </div>
           <div class="mt-2">
             <p class="text-sm font-semibold text-[#51453a]">Próximo Evento</p>
             <h2 class="text-2xl font-semibold text-[#7f521d] leading-tight mt-1 truncate">{{ data.nextEventName }}</h2>
             <p class="text-xs text-[#51453a] mt-1 flex items-center gap-1">
-              <i class="pi pi-clock text-[12px]"></i>
+              <i class="pi pi-clock text-[12px]" aria-hidden="true"></i>
               {{ data.nextEventDate | date:"EEEE, d 'de' MMM.":"":"es-ES" | titlecase }}
             </p>
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between hover:-translate-y-0.5 transition-transform p-4 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#d5c3b5]/30 flex flex-col justify-between p-4 shadow-sm">
           <div class="flex justify-between items-start">
             <div class="p-2 bg-[#f9dec3] rounded-lg text-[#75614c]">
-              <i class="pi pi-graduation-cap text-lg"></i>
-            </div>
-            <div class="relative w-10 h-10">
-              <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                <circle class="text-[#d5c3b5]/20" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-width="3"></circle>
-                <circle class="text-[#7f521d]" cx="18" cy="18" fill="none" r="16" stroke="currentColor"
-                        [attr.stroke-dasharray]="(data.averageGrade * 10) + ', 100'" stroke-linecap="round" stroke-width="3"></circle>
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center text-xs text-[#7f521d] font-bold">{{ data.averageGrade }}</div>
+              <i class="pi pi-graduation-cap text-lg" aria-hidden="true"></i>
             </div>
           </div>
           <div class="mt-2">
@@ -75,7 +60,7 @@
           </div>
         </div>
 
-        <div class="col-span-1 md:col-span-3 bg-[#9c6a33] text-white p-6 rounded-xl shadow-sm relative overflow-hidden group">
+        <div class="col-span-1 md:col-span-3 bg-brand text-white p-6 rounded-xl shadow-sm relative overflow-hidden group">
           <div class="relative z-10">
             <h3 class="text-2xl font-semibold mb-2">Acciones Rápidas</h3>
             <p class="text-sm opacity-90 mb-4 max-w-lg">Gestiona tu escuela de forma eficiente. Accede a las herramientas más utilizadas por los formadores.</p>
@@ -83,7 +68,6 @@
               <p-button
                 (onClick)="addStudent()"
                 label="Nuevo Alumno"
-                icon="pi pi-plus-circle"
                 severity="secondary"
                 styleClass="!bg-white !text-[#7f521d] !font-semibold !text-sm !px-4 !py-2 !rounded-lg hover:!bg-[#ffdcbd] !transition-colors !border-none !shadow-none">
               </p-button>
@@ -91,24 +75,20 @@
               <p-button
                 (onClick)="createEvent()"
                 label="Crear Evento"
-                icon="pi pi-calendar-plus"
                 severity="secondary"
                 styleClass="!bg-white !text-[#7f521d] !font-semibold !text-sm !px-4 !py-2 !rounded-lg hover:!bg-[#ffdcbd] !transition-colors !border-none !shadow-none">
               </p-button>
               }
             </div>
           </div>
-          <div class="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 opacity-10 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
-            <i class="pi pi-map-marker text-[240px]"></i>
-          </div>
         </div>
       </div>
 
       <div class="col-span-12 lg:col-span-4 h-full">
-        <div class="bg-[#7d7361] text-white p-6 rounded-xl shadow-sm border border-[#d5c3b5]/30 h-full flex flex-col justify-between">
+        <div class="bg-white text-[#3D2E24] p-6 rounded-xl shadow-sm border border-line h-full flex flex-col justify-between">
           <div class="flex flex-col flex-1">
             <div class="flex justify-between items-center mb-4">
-              <span class="text-xs uppercase tracking-wider opacity-80 font-bold">Próximos Eventos</span>
+              <span class="text-xs opacity-80 font-bold">Próximos Eventos</span>
             </div>
 
             <div class="space-y-4 flex-1 flex flex-col justify-center:not-empty">
@@ -121,7 +101,7 @@
                     <div class="flex items-center gap-3">
                       <div class="flex -space-x-2">
                         @for (avatar of event.avatarUrls; track avatar) {
-                          <img [src]="avatar" alt="Inscrito" class="w-6 h-6 rounded-full border border-[#7d7361]">
+                          <img [src]="avatar" alt="Inscrito" class="w-6 h-6 rounded-full border border-white">
                         }
                       </div>
                       <span class="text-xs">{{ event.totalAttendees }} inscritos</span>
@@ -129,12 +109,12 @@
                   }
 
                   @if (!last) {
-                    <div class="h-px bg-white/10 mt-4"></div>
+                    <div class="h-px bg-line mt-4"></div>
                   }
                 </div>
               } @empty {
                 <div class="flex-1 flex flex-col items-center justify-center text-center py-8 opacity-60 my-auto">
-                  <i class="pi pi-calendar-times text-3xl mb-3"></i>
+                  <i class="pi pi-calendar-times text-3xl mb-3" aria-hidden="true"></i>
                   <h5 class="text-sm font-bold mb-1">No hay eventos activos</h5>
                   <p class="text-xs max-w-[200px]">Actualmente no tienes eventos o campamentos programados.</p>
                 </div>
@@ -142,7 +122,7 @@
             </div>
           </div>
 
-          <button class="mt-6 w-full py-2 bg-white/10 hover:bg-white/20 cursor-pointer rounded-lg text-white font-semibold text-sm transition-colors">
+          <button class="mt-6 w-full py-2 bg-white hover:bg-[#FAF8F5] border border-solid border-[#d9cfc4] cursor-pointer rounded-lg text-[#7f521d] font-semibold text-sm transition-colors">
             Ver todos los eventos
           </button>
         </div>
@@ -151,15 +131,15 @@
       <div class="col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="flex flex-col lg:flex-row gap-6 lg:col-span-12">
 
-          <div class="bg-[#f9dec3] text-[#554430] p-6 rounded-xl shadow-sm flex-1 flex flex-col justify-between lg:w-2/3">
+          <div class="bg-white text-[#554430] border border-line p-6 rounded-xl shadow-sm flex-1 flex flex-col justify-between lg:w-2/3">
             <div>
               <h4 class="text-2xl font-semibold mb-4">Gestión Académica</h4>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
 
-                <a routerLink="/app/oferta-educativa" class="flex items-center gap-3 p-3 bg-white/50 hover:bg-white/80 rounded-xl transition-all group border border-[#554430]/10 hover:cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-[#9c6a33] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="pi pi-book text-base"></i>
+                <a routerLink="/app/oferta-educativa" class="flex items-center gap-3 p-3 bg-[#FAF8F5] hover:bg-[#f4ece1] rounded-xl transition group border border-line hover:cursor-pointer">
+                  <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center">
+                    <i class="pi pi-book text-base" aria-hidden="true"></i>
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-bold text-[#554430]">Oferta Educativa</span>
@@ -167,9 +147,9 @@
                   </div>
                 </a>
 
-                <a routerLink="/app/alumnado" class="flex items-center gap-3 p-3 bg-white/50 hover:bg-white/80 rounded-xl transition-all group border border-[#554430]/10 hover:cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-[#7f521d] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="pi pi-users text-base"></i>
+                <a routerLink="/app/alumnado" class="flex items-center gap-3 p-3 bg-[#FAF8F5] hover:bg-[#f4ece1] rounded-xl transition group border border-line hover:cursor-pointer">
+                  <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center">
+                    <i class="pi pi-users text-base" aria-hidden="true"></i>
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-bold text-[#554430]">Listado de Alumnado</span>
@@ -177,9 +157,9 @@
                   </div>
                 </a>
 
-                <a routerLink="/app/eventos-formativos" class="flex items-center gap-3 p-3 bg-white/50 hover:bg-white/80 rounded-xl transition-all group border border-[#554430]/10 hover:cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-[#7d7361] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="pi pi-calendar text-base"></i>
+                <a routerLink="/app/eventos-formativos" class="flex items-center gap-3 p-3 bg-[#FAF8F5] hover:bg-[#f4ece1] rounded-xl transition group border border-line hover:cursor-pointer">
+                  <div class="w-10 h-10 rounded-lg bg-[#7d7361] text-white flex items-center justify-center">
+                    <i class="pi pi-calendar text-base" aria-hidden="true"></i>
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-bold text-[#554430]">Listado de Eventos</span>
@@ -187,9 +167,9 @@
                   </div>
                 </a>
 
-                <a routerLink="/app/equipo-formativo" class="flex items-center gap-3 p-3 bg-white/50 hover:bg-white/80 rounded-xl transition-all group border border-[#554430]/10 hover:cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-[#51453a] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="pi pi-id-card text-base"></i>
+                <a routerLink="/app/equipo-formativo" class="flex items-center gap-3 p-3 bg-[#FAF8F5] hover:bg-[#f4ece1] rounded-xl transition group border border-line hover:cursor-pointer">
+                  <div class="w-10 h-10 rounded-lg bg-[#51453a] text-white flex items-center justify-center">
+                    <i class="pi pi-id-card text-base" aria-hidden="true"></i>
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-bold text-[#554430]">Equipo Formativo</span>
@@ -197,9 +177,9 @@
                   </div>
                 </a>
 
-                <a routerLink="/app/convalidaciones" class="relative flex items-center gap-3 p-3 bg-white/50 hover:bg-white/80 rounded-xl transition-all group border border-[#554430]/10 hover:cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-[#633F17] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="pi pi-verified text-base"></i>
+                <a routerLink="/app/convalidaciones" class="relative flex items-center gap-3 p-3 bg-[#FAF8F5] hover:bg-[#f4ece1] rounded-xl transition group border border-line hover:cursor-pointer">
+                  <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center">
+                    <i class="pi pi-verified text-base" aria-hidden="true"></i>
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-bold text-[#554430]">Convalidaciones</span>
@@ -220,7 +200,7 @@
           <div class="rounded-xl overflow-hidden relative min-h-40 shadow-sm lg:w-1/3">
             <img alt="Scout Nature" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQTWtq5zgm_cKU5H4HJiG6cfT_YffLFfhCzduJZPuUWcjPo9TajDYiH8uoBtHYhyZ7OYqLKqnkif67iddv7O_gH0VQKcsYw3uNWWrESIgMkVEPaj2sLjbZFt3qp0FXqo2mA42hR8pIDougqbABe8GDL9x0copi_aA_sPIfEyWm39EU0is8IeuVPcZM1NNPDxCzrskGxcb6jYqXw3VU3vTj-04MAbAHQY-CHWrW8oXb5PJzgSbiDt5kRoG583J5n3WBRo12ILDcm1w">
             <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
-              <span class="text-white text-xs uppercase tracking-widest font-bold">Inspiration</span>
+              <span class="text-white text-xs font-bold">Inspiration</span>
               <p class="text-white text-sm italic font-medium">"Dejad el mundo un poco mejor de como lo encontrasteis."</p>
             </div>
           </div>
@@ -233,7 +213,7 @@
   <div class="w-full max-w-7xl mx-auto px-6 py-16 flex flex-col items-center justify-center text-center">
     <div class="bg-white border border-[#d5c3b5]/40 rounded-2xl p-8 shadow-sm max-w-md">
       <div class="w-16 h-16 bg-[#f9dec3]/50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#7f521d]">
-        <i class="pi pi-exclamation-triangle text-3xl animate-pulse"></i>
+        <i class="pi pi-exclamation-triangle text-3xl animate-pulse" aria-hidden="true"></i>
       </div>
       <h3 class="text-xl font-bold text-[#51453a] mb-2">Error de conexión</h3>
       <p class="text-sm text-[#51453a]/80 mb-6">
@@ -242,7 +222,6 @@
       <p-button
         (onClick)="reloadDashboardData()"
         label="Reintentar conexión"
-        icon="pi pi-refresh"
         styleClass="p-button-primary rounded-xl text-sm px-4 py-2">
       </p-button>
     </div>

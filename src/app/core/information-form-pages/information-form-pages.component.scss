@@ -5,3 +5,9 @@
     color: var(--p-blue-500);
   }
 }
+
+:host ::ng-deep h1 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  margin: 0;
+}
